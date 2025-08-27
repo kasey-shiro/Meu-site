@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ryan Kennedy — Desenvolvedor</title>
+  <style>
+    :root{
+      --bg:#0a0a0a; --bg-elev:#121212; --text:#f0f0f0; --muted:#a1a1a1;
+      --primary:#4ade80; --accent:#a78bfa; --card:#181818; --border:#27272a;
+      --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.5);
+      --sans: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;
+    }
+    body{margin:0; font-family:var(--sans); color:var(--text); background:var(--bg);}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px;margin:auto;padding:0 20px}
+    header{background:var(--bg-elev);border-bottom:1px solid var(--border)}
+    .nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+    .logo{color:var(--primary);font-weight:900;font-size:18px}
+    .nav-links{display:flex;gap:20px}
+    .nav-links a{color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:var(--accent)}
+    main.hero{padding:80px 0;text-align:center;background:radial-gradient(800px circle at center,color-mix(in hsl,var(--accent),transparent 70%),transparent),var(--bg);}
+    .title{font-size:42px;font-weight:900}
+    .title strong{color:var(--primary)}
+    .subtitle{color:var(--muted);font-size:18px;margin-top:10px}
+    section{padding:60px 0}
+    h2.section-title{font-size:28px;margin-bottom:20px;text-align:center}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card img{width:100%;height:160px;object-fit:cover}
+    .card-content{padding:16px;flex:1;display:flex;flex-direction:column}
+    .card h3{margin:0 0 10px;color:var(--accent)}
+    .card p{flex:1;color:var(--muted);margin:0 0 12px}
+    .card a{align-self:flex-start;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+    .card a.project{background:var(--primary);color:#000}
+    .card a.post{background:var(--accent);color:#fff}
+    footer{border-top:1px solid var(--border);padding:30px;text-align:center;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">Ryan Kennedy 💻</div>
+      <nav class="nav-links">
+        <a href="#projetos">Projetos</a>
+        <a href="#posts">Posts</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="hero">
+    <div class="container">
+      <h1 class="title">Olá, sou <strong>Ryan Kennedy</strong></h1>
+      <p class="subtitle">Desenvolvedor focado em <strong>sites</strong>, <strong>APIs</strong> e <strong>apps escaláveis</strong>.</p>
+    </div>
+  </main>
+
+  <!-- Projetos -->
+  <section id="projetos">
+    <div class="container">
+      <h2 class="section-title">Projetos em Destaque</h2>
+      <div id="projectsGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Posts -->
+  <section id="posts">
+    <div class="container">
+      <h2 class="section-title">Últimos Posts</h2>
+      <div id="postsGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <div class="container">
+      <h2 class="section-title">Entre em Contato</h2>
+      <form id="contactForm">
+        <input type="text" name="nome" placeholder="Seu nome" required><br><br>
+        <input type="email" name="email" placeholder="Seu email" required><br><br>
+        <textarea name="mensagem" placeholder="Sua mensagem" required></textarea><br><br>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Ryan Kennedy — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    fetch("data.json")
+      .then(r => r.json())
+      .then(data => {
+        // Renderizar Projetos
+        const projGrid = document.getElementById("projectsGrid");
+        data.projects.forEach(p=>{
+          const card = document.createElement("div");
+          card.className="card";
+          card.innerHTML = `
+            <img src="${p.image}" alt="Imagem de ${p.title}">
+            <div class="card-content">
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+              <a href="${p.link}" target="_blank" class="project">Ver Projeto →</a>
+            </div>
+          `;
+          projGrid.appendChild(card);
+        });
+
+        // Renderizar Posts
+        const postGrid = document.getElementById("postsGrid");
+        data.posts.forEach(p=>{
+          const card = document.createElement("div");
+          card.className="card";
+          card.innerHTML = `
+            <img src="${p.image}" alt="Imagem de ${p.title}">
+            <div class="card-content">
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+              <a href="${p.link}" target="_blank" class="post">Ler Post →</a>
+            </div>
+          `;
+          postGrid.appendChild(card);
+        });
+      });
+  </script>
+</body>
+</html>

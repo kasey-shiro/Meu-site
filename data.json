@@ -1,0 +1,30 @@
+{
+  "projects": [
+    {
+      "title": "Painel SaaS",
+      "desc": "Dashboard rápido e escalável com Next.js e Postgres",
+      "link": "https://kasey-shiro.github.io/didactic-octo-succotash/",
+      "image": "https://via.placeholder.com/400x200?text=Painel+SaaS"
+    },
+    {
+      "title": "E-commerce",
+      "desc": "Loja virtual headless com React e Stripe",
+      "link": "https://meu-ecommerce.com",
+      "image": "https://via.placeholder.com/400x200?text=E-commerce"
+    }
+  ],
+  "posts": [
+    {
+      "title": "Checklist de Performance",
+      "desc": "Boas práticas para sites rápidos e otimizados.",
+      "link": "https://medium.com/@ryankennedy/performance-checklist",
+      "image": "https://via.placeholder.com/400x200?text=Performance"
+    },
+    {
+      "title": "Guia de Acessibilidade",
+      "desc": "Como tornar seu site inclusivo para todos.",
+      "link": "https://blog.ryankennedy.dev/acessibilidade",
+      "image": "https://via.placeholder.com/400x200?text=Acessibilidade"
+    }
+  ]
+}
